@@ -1,5 +1,5 @@
 """Rezept-App: Weboberfläche, gemeinsamer Speicher und Abgleich mit einer To-do-Liste."""
-import base64, json, math, os, re, secrets, signal, sys, threading, time, urllib.error, urllib.request
+import base64, datetime, json, math, os, re, secrets, signal, sys, threading, time, urllib.error, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -10,6 +10,7 @@ ALLOW = os.environ.get("ALLOW_IP", "172.30.32.2")  # nur der Ingress von Home As
 PORT = int(os.environ.get("PORT", "8099"))
 FILE, PHOTOS = os.path.join(DATA, "rezepte.json"), os.path.join(DATA, "photos")
 GROUPS = ("meals", "who", "haupt", "art", "extra", "dep")
+VERSION = "1.2.0"
 LOCK, WAKE = threading.RLock(), threading.Event()
 SYNC = {"ok": None, "msg": "Abgleich startet"}
 
@@ -81,7 +82,7 @@ def key(n):
 
 # ---------- Speicher ----------
 def fresh():
-    return {**load(os.path.join(HERE, "seed.json")), "rev": 1, "items": {}, "learn": {}, "link": {}, "tomb": [], "list": ""}
+    return {**load(os.path.join(HERE, "seed.json")), "rev": 1, "items": {}, "learn": {}, "plan": {}, "link": {}, "tomb": [], "list": ""}
 
 
 def open_db():
@@ -110,7 +111,7 @@ def save(visible=True):
 
 
 def state():
-    return {k: D[k] for k in ("rev", "rec", "items", "learn", "cats")} | {"sync": SYNC}
+    return {k: D[k] for k in ("rev", "rec", "items", "learn", "cats", "plan")} | {"sync": SYNC, "v": VERSION}
 
 
 def st(v, n):
@@ -170,6 +171,11 @@ def clean_item(i, r):
             "src": [{"id": st(s["id"], 80), "name": st(s["name"], 120)} for s in r["src"][:50]]}
 
 
+def clean_plan(i, r):
+    return {"id": i, "day": datetime.date.fromisoformat(r["day"]).isoformat(), "rec": st(r["rec"], 80), "meal": st(r["meal"], 40),
+            "who": sl(r["who"], 40, 40), "por": whole(r["por"], 1, 50), "put": bool(r.get("put"))}
+
+
 def clean_cat(g, l):
     out, seen = [], set()
     for c in l[:200]:
@@ -185,14 +191,14 @@ def clean_cat(g, l):
 def apply(d):
     """Übernimmt nur geänderte Einträge; None löscht."""
     todo = []
-    for sec in ("rec", "items", "learn", "cats"):
+    for sec in ("rec", "items", "learn", "cats", "plan"):
         for k, v in (d.get(sec) or {}).items():
             if not re.fullmatch(r"[^\x00-\x1f]{1,200}", k) or k == "__proto__":
                 raise ValueError("Schlüssel ungültig")
             if sec == "cats" and (k not in GROUPS or v is None):
                 raise ValueError("Kategorie ungültig")
             if v is not None:
-                v = {"rec": clean_rec, "items": clean_item, "cats": clean_cat, "learn": lambda k, v: st(v, 40)}[sec](k, v)
+                v = {"rec": clean_rec, "items": clean_item, "cats": clean_cat, "plan": clean_plan, "learn": lambda k, v: st(v, 40)}[sec](k, v)
             todo.append((sec, k, v))
     for sec, k, v in todo:
         if v is None:
@@ -246,7 +252,7 @@ def take(r):
         log("Rezept aktualisiert:" if old else "Rezept gespeichert:", rec["name"])
 
 
-KEEP = ("rec", "items", "learn", "cats", "link", "tomb", "list")
+KEEP = ("rec", "items", "learn", "cats", "plan", "link", "tomb", "list")
 
 
 def export():
@@ -266,6 +272,7 @@ def export():
 
 def restore():
     new = load(MOVE)
+    new["plan"] = {i: clean_plan(i, r) for i, r in new.get("plan", {}).items()}
     rec = {i: clean_rec(i, r) for i, r in new["rec"].items()}
     items = {i: clean_item(i, r) for i, r in new["items"].items()}
     cats = {g: clean_cat(g, new["cats"][g]) for g in GROUPS}
@@ -475,11 +482,11 @@ class Web(BaseHTTPRequestHandler):
         path = "/" + path.strip("/")
         if path in ("/", "/index.html"):
             with open(os.path.join(HERE, "index.html"), "rb") as f:
-                return self.send(200, f.read(), "text/html; charset=utf-8")
+                return self.send(200, f.read().replace(b"__VERSION__", VERSION.encode()), "text/html; charset=utf-8")
         if path == "/api/state":
             with LOCK:
                 if query == f"rev={D['rev']}":
-                    return self.send(200, {"rev": D["rev"], "same": True, "sync": dict(SYNC)})
+                    return self.send(200, {"rev": D["rev"], "same": True, "v": VERSION, "sync": dict(SYNC)})
                 body = json.dumps(state(), ensure_ascii=False).encode()
             return self.send(200, body)
         m = re.fullmatch(r"/api/photo/([0-9a-f]{24}\.jpg)", path)
@@ -515,6 +522,7 @@ class Web(BaseHTTPRequestHandler):
 
 
 D = open_db()
+D.setdefault("plan", {})
 def stop(*_):
     LOCK.acquire(timeout=5)  # laufendes Speichern abwarten
     log("Rezept-App beendet")

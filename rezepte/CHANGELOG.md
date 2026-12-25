@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.2.0
+
+- Wochenplan von Montag bis Sonntag, mit Ansicht für alle oder einzelne Personen
+- Geplante Rezepte gesammelt auf die Einkaufsliste setzen
+- Offene Geräte laden nach einem Update die neue Version selbst
+
 ## 1.1.1
 
 - App beendet sich beim Stoppen und Aktualisieren sauber
