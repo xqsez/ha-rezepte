@@ -1,0 +1,689 @@
+{
+ "cats": {
+  "meals": [
+   {
+    "id": "m0",
+    "name": "Frühstück"
+   },
+   {
+    "id": "m1",
+    "name": "Mittag"
+   },
+   {
+    "id": "m2",
+    "name": "Abendessen"
+   },
+   {
+    "id": "m3",
+    "name": "Snacks"
+   },
+   {
+    "id": "m4",
+    "name": "Getränke"
+   }
+  ],
+  "who": [],
+  "haupt": [
+   {
+    "id": "h0",
+    "name": "Hähnchen"
+   },
+   {
+    "id": "h1",
+    "name": "Rind"
+   },
+   {
+    "id": "h2",
+    "name": "Schwein"
+   },
+   {
+    "id": "h3",
+    "name": "Hack"
+   },
+   {
+    "id": "h4",
+    "name": "Fisch & Meeresfrüchte"
+   },
+   {
+    "id": "h5",
+    "name": "Vegetarisch"
+   },
+   {
+    "id": "h6",
+    "name": "Vegan"
+   }
+  ],
+  "art": [
+   {
+    "id": "a0",
+    "name": "Pasta"
+   },
+   {
+    "id": "a1",
+    "name": "Reis"
+   },
+   {
+    "id": "a2",
+    "name": "Suppe & Eintopf"
+   },
+   {
+    "id": "a3",
+    "name": "Salat"
+   },
+   {
+    "id": "a4",
+    "name": "Auflauf"
+   },
+   {
+    "id": "a5",
+    "name": "Bowl"
+   },
+   {
+    "id": "a6",
+    "name": "Pfanne"
+   },
+   {
+    "id": "a7",
+    "name": "Dessert"
+   },
+   {
+    "id": "a8",
+    "name": "Backen"
+   }
+  ],
+  "extra": [
+   {
+    "id": "e0",
+    "name": "Meal Prep"
+   },
+   {
+    "id": "e1",
+    "name": "Airfryer"
+   },
+   {
+    "id": "e2",
+    "name": "Proteinreich"
+   },
+   {
+    "id": "e3",
+    "name": "Günstig"
+   },
+   {
+    "id": "e4",
+    "name": "Für Gäste"
+   }
+  ],
+  "dep": [
+   {
+    "id": "d0",
+    "name": "Obst & Gemüse"
+   },
+   {
+    "id": "d1",
+    "name": "Brot & Backwaren"
+   },
+   {
+    "id": "d2",
+    "name": "Fleisch & Fisch"
+   },
+   {
+    "id": "d3",
+    "name": "Kühlregal"
+   },
+   {
+    "id": "d4",
+    "name": "Nudeln, Reis & Trockenwaren"
+   },
+   {
+    "id": "d5",
+    "name": "Konserven & Soßen"
+   },
+   {
+    "id": "d6",
+    "name": "Gewürze & Öl"
+   },
+   {
+    "id": "d7",
+    "name": "Backzutaten"
+   },
+   {
+    "id": "d8",
+    "name": "Snacks & Süßes"
+   },
+   {
+    "id": "d9",
+    "name": "Tiefkühl"
+   },
+   {
+    "id": "d10",
+    "name": "Getränke"
+   },
+   {
+    "id": "d11",
+    "name": "Haushalt"
+   },
+   {
+    "id": "d12",
+    "name": "Sonstiges"
+   }
+  ]
+ },
+ "rec": {
+  "oats": {
+   "id": "oats",
+   "name": "Overnight Oats mit Beeren",
+   "meals": [
+    "m0"
+   ],
+   "who": [],
+   "tags": [
+    "h5",
+    "e3"
+   ],
+   "time": 10,
+   "por": 2,
+   "ing": [
+    "100 g Haferflocken",
+    "200 ml Milch",
+    "150 g Joghurt",
+    "150 g Heidelbeeren",
+    "1 EL Honig"
+   ],
+   "steps": [
+    "Haferflocken, Milch und Joghurt verrühren.",
+    "Über Nacht zugedeckt in den Kühlschrank stellen.",
+    "Mit Beeren und Honig servieren."
+   ],
+   "c": [
+    "#7c5cc4",
+    "#4b3a9b",
+    "#c9536f"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "shak": {
+   "id": "shak",
+   "name": "Shakshuka",
+   "meals": [
+    "m0",
+    "m2"
+   ],
+   "who": [],
+   "tags": [
+    "h5",
+    "a6"
+   ],
+   "time": 30,
+   "por": 2,
+   "ing": [
+    "4 Eier",
+    "1 Dose gehackte Tomaten",
+    "1 Paprika",
+    "1 Zwiebel",
+    "2 Zehen Knoblauch",
+    "1 TL Kreuzkümmel",
+    "2 EL Olivenöl",
+    "4 Scheiben Brot"
+   ],
+   "steps": [
+    "Zwiebel, Knoblauch und Paprika in Öl weich braten.",
+    "Tomaten und Kreuzkümmel zugeben, 10 Minuten einkochen.",
+    "Mulden formen, Eier hineinschlagen und zugedeckt stocken lassen.",
+    "Mit Brot servieren."
+   ],
+   "c": [
+    "#d8432b",
+    "#fff3cf",
+    "#f4b41f"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "panc": {
+   "id": "panc",
+   "name": "Protein-Pancakes",
+   "meals": [
+    "m0"
+   ],
+   "who": [],
+   "tags": [
+    "h5",
+    "e2"
+   ],
+   "time": 15,
+   "por": 2,
+   "ing": [
+    "250 g Magerquark",
+    "3 Eier",
+    "80 g Haferflocken",
+    "1 Banane",
+    "1 TL Backpulver",
+    "1 EL Butter"
+   ],
+   "steps": [
+    "Alles außer der Butter fein pürieren.",
+    "Kleine Pancakes in Butter bei mittlerer Hitze ausbacken."
+   ],
+   "c": [
+    "#e0a04a",
+    "#f6d38a",
+    "#b7682a"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "hbow": {
+   "id": "hbow",
+   "name": "Hähnchen-Reis-Bowl",
+   "meals": [
+    "m1"
+   ],
+   "who": [],
+   "tags": [
+    "h0",
+    "a1",
+    "a5",
+    "e0",
+    "e2"
+   ],
+   "time": 40,
+   "por": 5,
+   "ing": [
+    "1 kg Hähnchenbrust",
+    "400 g Reis",
+    "2 Brokkoli",
+    "3 Karotten",
+    "6 EL Sojasoße",
+    "2 EL Honig",
+    "3 Zehen Knoblauch",
+    "2 EL Rapsöl"
+   ],
+   "steps": [
+    "Reis nach Packung kochen.",
+    "Hähnchen würfeln und braten, bis es innen nicht mehr rosa ist.",
+    "Brokkoli und Karotten bissfest dämpfen.",
+    "Sojasoße, Honig und Knoblauch kurz aufkochen und untermischen.",
+    "Rasch abkühlen, in 5 Boxen füllen und kalt stellen. Portionen ab Tag 3 einfrieren."
+   ],
+   "c": [
+    "#4f9a45",
+    "#e79a3c",
+    "#fff"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "gsal": {
+   "id": "gsal",
+   "name": "Griechischer Salat",
+   "meals": [
+    "m1",
+    "m2"
+   ],
+   "who": [],
+   "tags": [
+    "h5",
+    "a3"
+   ],
+   "time": 15,
+   "por": 2,
+   "ing": [
+    "1 Gurke",
+    "4 Tomaten",
+    "1 Paprika",
+    "1 Zwiebel",
+    "200 g Feta",
+    "3 EL Olivenöl",
+    "1 TL Oregano"
+   ],
+   "steps": [
+    "Gemüse grob schneiden.",
+    "Mit Öl und Oregano mischen, Feta darüberbröseln."
+   ],
+   "c": [
+    "#5aa34a",
+    "#d8432b",
+    "#fff"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "chil": {
+   "id": "chil",
+   "name": "Chili con Carne",
+   "meals": [
+    "m1",
+    "m2"
+   ],
+   "who": [],
+   "tags": [
+    "h1",
+    "h3",
+    "a2",
+    "e0",
+    "e3"
+   ],
+   "time": 50,
+   "por": 5,
+   "ing": [
+    "800 g Rinderhackfleisch",
+    "2 Dosen Kidneybohnen",
+    "2 Dosen gehackte Tomaten",
+    "1 Dose Mais",
+    "3 Zwiebeln",
+    "3 Zehen Knoblauch",
+    "2 Paprika",
+    "2 EL Paprikapulver",
+    "2 EL Rapsöl",
+    "350 g Reis"
+   ],
+   "steps": [
+    "Hack in Öl krümelig braten, Zwiebeln und Knoblauch mitbraten.",
+    "Paprika, Gewürz und Tomaten zugeben, 25 Minuten köcheln.",
+    "Bohnen und Mais unterrühren, weitere 10 Minuten garen.",
+    "Mit gekochtem Reis servieren oder in Boxen füllen."
+   ],
+   "c": [
+    "#a5301c",
+    "#6b1d12",
+    "#f1c232"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "lach": {
+   "id": "lach",
+   "name": "Lachs aus dem Airfryer",
+   "meals": [
+    "m2"
+   ],
+   "who": [],
+   "tags": [
+    "h4",
+    "e1",
+    "e2"
+   ],
+   "time": 25,
+   "por": 2,
+   "ing": [
+    "2 Lachsfilets",
+    "500 g Kartoffeln",
+    "1 Zucchini",
+    "1 Zitrone",
+    "2 EL Olivenöl",
+    "1 TL Paprikapulver"
+   ],
+   "steps": [
+    "Kartoffeln würfeln, ölen und 12 Minuten bei 190 °C garen.",
+    "Zucchini und gewürzten Lachs dazugeben, weitere 10 Minuten garen.",
+    "Mit Zitrone servieren."
+   ],
+   "c": [
+    "#f08a63",
+    "#f3d36b",
+    "#5aa34a"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "past": {
+   "id": "past",
+   "name": "Tomaten-Basilikum-Pasta",
+   "meals": [
+    "m1",
+    "m2"
+   ],
+   "who": [],
+   "tags": [
+    "h5",
+    "a0",
+    "e3"
+   ],
+   "time": 20,
+   "por": 2,
+   "ing": [
+    "250 g Spaghetti",
+    "400 g Tomaten",
+    "2 Zehen Knoblauch",
+    "1 Bund Basilikum",
+    "40 g Parmesan",
+    "3 EL Olivenöl"
+   ],
+   "steps": [
+    "Spaghetti bissfest kochen.",
+    "Knoblauch und Tomaten in Öl schmoren.",
+    "Mit Nudeln, etwas Kochwasser, Basilikum und Parmesan mischen."
+   ],
+   "c": [
+    "#f2c65a",
+    "#d8432b",
+    "#4f9a45"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "curr": {
+   "id": "curr",
+   "name": "Kichererbsen-Curry",
+   "meals": [
+    "m2"
+   ],
+   "who": [],
+   "tags": [
+    "h6",
+    "a1",
+    "a6",
+    "e0"
+   ],
+   "time": 35,
+   "por": 5,
+   "ing": [
+    "3 Dosen Kichererbsen",
+    "2 Dosen Kokosmilch",
+    "400 g Spinat",
+    "2 Zwiebeln",
+    "1 Stück Ingwer",
+    "3 EL Currypulver",
+    "400 g Reis",
+    "2 EL Rapsöl"
+   ],
+   "steps": [
+    "Zwiebeln und Ingwer in Öl anbraten, Currypulver kurz mitrösten.",
+    "Kokosmilch und Kichererbsen zugeben, 15 Minuten köcheln.",
+    "Spinat unterheben und mit Reis servieren."
+   ],
+   "c": [
+    "#e0a322",
+    "#f6d38a",
+    "#4f9a45"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "lasa": {
+   "id": "lasa",
+   "name": "Lasagne",
+   "meals": [
+    "m2"
+   ],
+   "who": [],
+   "tags": [
+    "h3",
+    "h1",
+    "a0",
+    "a4",
+    "e4"
+   ],
+   "time": 75,
+   "por": 4,
+   "ing": [
+    "500 g Rinderhackfleisch",
+    "1 Packung Lasagneplatten",
+    "2 Dosen gehackte Tomaten",
+    "2 Zwiebeln",
+    "500 ml Milch",
+    "40 g Butter",
+    "40 g Mehl",
+    "200 g Mozzarella"
+   ],
+   "steps": [
+    "Hack mit Zwiebeln anbraten, Tomaten zugeben und 20 Minuten köcheln.",
+    "Aus Butter, Mehl und Milch eine Béchamel kochen.",
+    "Abwechselnd schichten, mit Mozzarella abschließen.",
+    "35 Minuten bei 180 °C Umluft backen."
+   ],
+   "c": [
+    "#d8432b",
+    "#fbe7b2",
+    "#c9761f"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "brow": {
+   "id": "brow",
+   "name": "Schoko-Brownies",
+   "meals": [
+    "m3"
+   ],
+   "who": [],
+   "tags": [
+    "h5",
+    "a7",
+    "a8",
+    "e4"
+   ],
+   "time": 45,
+   "por": 8,
+   "ing": [
+    "200 g Zartbitterschokolade",
+    "150 g Butter",
+    "150 g Zucker",
+    "3 Eier",
+    "100 g Mehl",
+    "80 g Walnüsse"
+   ],
+   "steps": [
+    "Schokolade mit Butter schmelzen.",
+    "Zucker und Eier unterrühren, dann Mehl und Nüsse.",
+    "25 Minuten bei 175 °C backen."
+   ],
+   "c": [
+    "#5a2f1d",
+    "#7d4a2f",
+    "#d9ab74"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "kich": {
+   "id": "kich",
+   "name": "Knusprige Kichererbsen",
+   "meals": [
+    "m3"
+   ],
+   "who": [],
+   "tags": [
+    "h6",
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "time": 20,
+   "por": 2,
+   "ing": [
+    "1 Dose Kichererbsen",
+    "1 EL Olivenöl",
+    "1 TL Paprikapulver",
+    "1 Prise Salz"
+   ],
+   "steps": [
+    "Kichererbsen abgießen und gut trocken tupfen.",
+    "Mit Öl und Gewürzen mischen.",
+    "15 Minuten bei 200 °C im Airfryer rösten, zwischendurch schütteln."
+   ],
+   "c": [
+    "#d99a3a",
+    "#efc27a",
+    "#b85c22"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "shke": {
+   "id": "shke",
+   "name": "Bananen-Protein-Shake",
+   "meals": [
+    "m4"
+   ],
+   "who": [],
+   "tags": [
+    "h5",
+    "e2"
+   ],
+   "time": 5,
+   "por": 2,
+   "ing": [
+    "2 Bananen",
+    "500 ml Milch",
+    "250 g Skyr",
+    "2 EL Erdnussbutter"
+   ],
+   "steps": [
+    "Alles 30 Sekunden cremig mixen."
+   ],
+   "c": [
+    "#f2d680",
+    "#fff3cf",
+    "#f4c21f"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  },
+  "smoo": {
+   "id": "smoo",
+   "name": "Grüner Smoothie",
+   "meals": [
+    "m4"
+   ],
+   "who": [],
+   "tags": [
+    "h6"
+   ],
+   "time": 5,
+   "por": 2,
+   "ing": [
+    "100 g Spinat",
+    "1 Mango",
+    "1 Banane",
+    "1 Limette",
+    "300 ml Wasser"
+   ],
+   "steps": [
+    "Alles fein pürieren und gleich trinken."
+   ],
+   "c": [
+    "#76b041",
+    "#a9d46b",
+    "#f2b53a"
+   ],
+   "fav": false,
+   "photo": "",
+   "sample": true
+  }
+ }
+}
