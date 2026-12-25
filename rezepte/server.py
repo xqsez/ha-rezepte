@@ -1,5 +1,5 @@
 """Rezept-App: Weboberfläche, gemeinsamer Speicher und Abgleich mit einer To-do-Liste."""
-import base64, json, math, os, re, secrets, sys, threading, time, urllib.error, urllib.request
+import base64, json, math, os, re, secrets, signal, sys, threading, time, urllib.error, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -515,6 +515,12 @@ class Web(BaseHTTPRequestHandler):
 
 
 D = open_db()
+def stop(*_):
+    LOCK.acquire(timeout=5)  # laufendes Speichern abwarten
+    log("Rezept-App beendet")
+    os._exit(0)
+
+
 if __name__ == "__main__":
     save(False)
     used = {r["photo"] for r in D["rec"].values()}
@@ -524,5 +530,10 @@ if __name__ == "__main__":
             os.remove(p)
     for t in (sync_loop, stdin_loop):
         threading.Thread(target=t, daemon=True).start()
+    threading.Thread(target=ThreadingHTTPServer(("", PORT), Web).serve_forever, daemon=True).start()
     log("Rezept-App bereit,", len(D["rec"]), "Rezepte")
-    ThreadingHTTPServer(("", PORT), Web).serve_forever()
+    done = threading.Event()
+    for s in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(s, lambda *_: done.set())
+    done.wait()
+    stop()
