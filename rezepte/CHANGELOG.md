@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.3.0
+
+- Kleine Tabs „Zuletzt hinzugefügt“ (die letzten 10 Rezepte) und „Favoriten“, auch bei der Auswahl im Wochenplan
+
 ## 1.2.0
 
 - Wochenplan von Montag bis Sonntag, mit Ansicht für alle oder einzelne Personen

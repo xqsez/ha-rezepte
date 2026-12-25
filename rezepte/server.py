@@ -10,7 +10,7 @@ ALLOW = os.environ.get("ALLOW_IP", "172.30.32.2")  # nur der Ingress von Home As
 PORT = int(os.environ.get("PORT", "8099"))
 FILE, PHOTOS = os.path.join(DATA, "rezepte.json"), os.path.join(DATA, "photos")
 GROUPS = ("meals", "who", "haupt", "art", "extra", "dep")
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 LOCK, WAKE = threading.RLock(), threading.Event()
 SYNC = {"ok": None, "msg": "Abgleich startet"}
 
@@ -130,6 +130,11 @@ def whole(v, lo, hi):
     return max(lo, min(hi, int(v)))
 
 
+def stamp():
+    """Zeitpunkt des Hinzufügens in ms, auch bei mehreren auf einmal eindeutig."""
+    return max([int(time.time() * 1000)] + [r.get("add", 0) + 1 for r in D["rec"].values()])
+
+
 def clean_nutri(v):
     """Nährwerte pro Portion; fehlende Werte bleiben leer."""
     out = {}
@@ -157,6 +162,8 @@ def clean_rec(i, r):
         raise ValueError("Foto ungültig")
     if not out["name"]:
         raise ValueError("Name fehlt")
+    if isinstance(r.get("add"), int) and 0 < r["add"] < 2 ** 50:
+        out["add"] = r["add"]
     return out
 
 
@@ -206,6 +213,8 @@ def apply(d):
             if sec == "items" and k in D["link"]:
                 D["tomb"].append(D["link"].pop(k)["uid"])
         else:
+            if sec == "rec":
+                v["add"] = (D["rec"].get(k) or {}).get("add") or v.get("add") or stamp()
             D[sec][k] = v
     if todo:
         save()
@@ -247,6 +256,7 @@ def take(r):
                 rec["fav"] = True
             else:
                 rec["tags"].append(get(["haupt", "art", "extra"], n, "extra"))
+        rec["add"] = (old or {}).get("add") or stamp()
         D["rec"][i] = rec
         save()
         log("Rezept aktualisiert:" if old else "Rezept gespeichert:", rec["name"])
@@ -523,6 +533,8 @@ class Web(BaseHTTPRequestHandler):
 
 D = open_db()
 D.setdefault("plan", {})
+for _n, _r in enumerate(D["rec"].values(), 1):  # ältere Bestände: Reihenfolge des Anlegens übernehmen
+    _r.setdefault("add", _n)
 def stop(*_):
     LOCK.acquire(timeout=5)  # laufendes Speichern abwarten
     log("Rezept-App beendet")
