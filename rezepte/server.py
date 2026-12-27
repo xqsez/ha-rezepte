@@ -10,7 +10,7 @@ ALLOW = os.environ.get("ALLOW_IP", "172.30.32.2")  # nur der Ingress von Home As
 PORT = int(os.environ.get("PORT", "8099"))
 FILE, PHOTOS = os.path.join(DATA, "rezepte.json"), os.path.join(DATA, "photos")
 GROUPS = ("meals", "who", "haupt", "art", "extra", "dep")
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 LOCK, WAKE = threading.RLock(), threading.Event()
 SYNC = {"ok": None, "msg": "Abgleich startet"}
 
@@ -222,27 +222,44 @@ def apply(d):
 
 
 # ---------- Rezepte von außen (stdin) ----------
+TAGS = ("haupt", "art", "extra")
+NUTRI = {"kcal": "kcal", "protein": "p", "kohlenhydrate": "k", "fett": "f"}
+
+
+def cat_id(groups, n):
+    return next((c["id"] for g in groups for c in D["cats"][g] if c["name"].lower() == n.lower()), None)
+
+
+def meal_ids(names):
+    out = []
+    for n in names or []:
+        i = cat_id(["meals"], {"mittagessen": "Mittag", "abend": "Abendessen", "snack": "Snacks", "getränk": "Getränke"}.get(n.lower(), n))
+        if not i:
+            raise ValueError("Unbekannte Mahlzeit: " + n)
+        out.append(i)
+    return out
+
+
+def get(groups, n, into):
+    """Kennung einer Kategorie oder Person; Unbekanntes wird angelegt."""
+    i = cat_id(groups, n[:60])
+    if not i:
+        i = "c" + secrets.token_hex(5)
+        D["cats"][into].append({"id": i, "name": n[:60]})
+    return i
+
+
+def by_name(n):
+    n = str(n).strip().lower()
+    return next((x for x in D["rec"].values() if x["name"].lower() == n), None)
+
+
 def take(r):
     with LOCK:
-        cats = D["cats"]
-        find = lambda groups, n: next((c["id"] for g in groups for c in cats[g] if c["name"].lower() == n.lower()), None)
-        meals = []
-        for n in r.get("mahlzeiten") or []:
-            i = find(["meals"], {"mittagessen": "Mittag", "abend": "Abendessen", "snack": "Snacks", "getränk": "Getränke"}.get(n.lower(), n))
-            if not i:
-                raise ValueError("Unbekannte Mahlzeit: " + n)
-            meals.append(i)
+        meals = meal_ids(r.get("mahlzeiten"))
         if not meals or not r.get("zutaten"):
             raise ValueError("mahlzeiten und zutaten sind nötig")
-        new = {}
-
-        def get(groups, n, into):
-            i = find(groups, n) or new.get(n.lower())
-            if not i:
-                i = new[n.lower()] = "c" + secrets.token_hex(5)
-                cats[into].append({"id": i, "name": n[:60]})
-            return i
-        old = next((x for x in D["rec"].values() if x["name"].lower() == str(r["name"]).strip().lower()), None)
+        old = by_name(r["name"])
         i = old["id"] if old else "r" + secrets.token_hex(6)
         nw = r.get("naehrwerte")
         nutri = {"kcal": nw.get("kcal"), "p": nw.get("protein"), "k": nw.get("kohlenhydrate"), "f": nw.get("fett")} if nw else (old or {}).get("nutri")
@@ -255,11 +272,80 @@ def take(r):
             if n.lower() == "favorit":
                 rec["fav"] = True
             else:
-                rec["tags"].append(get(["haupt", "art", "extra"], n, "extra"))
+                rec["tags"].append(get(TAGS, n, "extra"))
         rec["add"] = (old or {}).get("add") or stamp()
         D["rec"][i] = rec
         save()
         log("Rezept aktualisiert:" if old else "Rezept gespeichert:", rec["name"])
+
+
+EDIT = {"rezept", "name", "mahlzeiten", "personen", "kategorien", "zeit", "portionen", "zutaten", "schritte", "naehrwerte", "favorit"}
+
+
+def edit(e):
+    """Ändert nur die genannten Felder; Foto, Wochenplan und alles andere bleiben."""
+    with LOCK:
+        if set(e) - EDIT:
+            raise ValueError("Unbekannte Felder: " + ", ".join(sorted(set(e) - EDIT)))
+        old = by_name(e["rezept"])
+        if not old:
+            raise ValueError("Kein Rezept mit dem Namen: " + str(e["rezept"]))
+        if len(e) < 2:
+            raise ValueError("Keine Änderung angegeben")
+        rec = dict(old)
+        for a, b in (("name", "name"), ("zeit", "time"), ("portionen", "por"), ("zutaten", "ing"), ("schritte", "steps")):
+            if a in e:
+                rec[b] = e[a]
+        if "favorit" in e:
+            if not isinstance(e["favorit"], bool):
+                raise ValueError("favorit muss true oder false sein")
+            rec["fav"] = e["favorit"]
+        if "mahlzeiten" in e:
+            rec["meals"] = meal_ids(e["mahlzeiten"])
+        if "naehrwerte" in e:
+            if set(e["naehrwerte"]) - set(NUTRI):
+                raise ValueError("Unbekannte Nährwerte")
+            rec["nutri"] = {**(old.get("nutri") or {}), **{NUTRI[k]: v for k, v in e["naehrwerte"].items()}}
+        who = sl(e["personen"], 60, 20) if "personen" in e else None
+        tags = sl(e["kategorien"], 60, 50) if "kategorien" in e else None
+        rec = clean_rec(old["id"], rec)
+        if not rec["meals"] or not rec["ing"]:
+            raise ValueError("mahlzeiten und zutaten dürfen nicht leer sein")
+        same = by_name(rec["name"])
+        if same and same["id"] != old["id"]:
+            raise ValueError("Name schon vergeben: " + rec["name"])
+        if who is not None:  # erst nach allen Prüfungen, damit Abgelehntes nichts anlegt
+            rec["who"] = [get(["who"], n, "who") for n in who]
+        if tags is not None:
+            rec["tags"] = [get(TAGS, n, "extra") for n in tags]
+        D["rec"][old["id"]] = rec
+        if rec["name"] != old["name"]:  # Herkunft auf der Einkaufsliste mitziehen
+            for it in D["items"].values():
+                for x in it["src"]:
+                    if x["id"] == old["id"]:
+                        x["name"] = rec["name"]
+        save()
+        log("Rezept bearbeitet:", old["name"] + (" -> " + rec["name"] if rec["name"] != old["name"] else ""))
+
+
+def show(what):
+    """Schreibt alle Namen oder einzelne Rezepte ins Protokoll, im selben Format wie beim Eintragen."""
+    with LOCK:
+        if what == "alle":
+            for r in sorted(D["rec"].values(), key=lambda r: r["name"].lower()):
+                log("Vorhanden:", r["name"])
+            return
+        names = {c["id"]: c["name"] for g in GROUPS for c in D["cats"][g]}
+        nm = lambda ids: [names[i] for i in ids if i in names]
+        for n in [what] if isinstance(what, str) else what:
+            r = by_name(n)
+            if not r:
+                log("Nicht gefunden:", n)
+                continue
+            nutri = r.get("nutri") or {}
+            log("Inhalt:", json.dumps({"name": r["name"], "mahlzeiten": nm(r["meals"]), "personen": nm(r["who"]), "kategorien": nm(r["tags"]),
+                                       "zeit": r["time"], "portionen": r["por"], "zutaten": r["ing"], "schritte": r["steps"],
+                                       "naehrwerte": {a: nutri[b] for a, b in NUTRI.items() if b in nutri}, "favorit": r["fav"]}, ensure_ascii=False))
 
 
 KEEP = ("rec", "items", "learn", "cats", "plan", "link", "tomb", "list")
@@ -303,6 +389,16 @@ def handle(msg):
         return export()
     if msg.get("umzug") == "import":
         return restore()
+    if "lesen" in msg:
+        return show(msg["lesen"])
+    if "bearbeiten" in msg:
+        b = msg["bearbeiten"]
+        for e in b if isinstance(b, list) else [b]:
+            try:
+                edit(e)
+            except Exception as x:
+                log("Änderung abgelehnt:", repr(x))
+        return
     for r in msg.get("rezepte") or [msg["rezept"]]:
         try:
             take(r)

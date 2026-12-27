@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.4.0
+
+- Vorhandene Rezepte lassen sich von außen umbenennen und bearbeiten, ohne das ganze Rezept neu zu senden
+- Rezeptnamen und einzelne Rezepte lassen sich von außen lesen (Ausgabe im Protokoll)
+
 ## 1.3.0
 
 - Kleine Tabs „Zuletzt hinzugefügt“ (die letzten 10 Rezepte) und „Favoriten“, auch bei der Auswahl im Wochenplan
