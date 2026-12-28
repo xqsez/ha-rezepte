@@ -10,7 +10,7 @@ ALLOW = os.environ.get("ALLOW_IP", "172.30.32.2")  # nur der Ingress von Home As
 PORT = int(os.environ.get("PORT", "8099"))
 FILE, PHOTOS = os.path.join(DATA, "rezepte.json"), os.path.join(DATA, "photos")
 GROUPS = ("meals", "who", "haupt", "art", "extra", "dep")
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 LOCK, WAKE = threading.RLock(), threading.Event()
 SYNC = {"ok": None, "msg": "Abgleich startet"}
 

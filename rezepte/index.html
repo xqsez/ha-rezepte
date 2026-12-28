@@ -84,20 +84,26 @@ input[type=checkbox].ck{width:26px;height:26px;flex:none;accent-color:var(--hot)
 .dh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.dh h2{font-size:21px}
 </style>
 <style>
-#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:14px}
-.day{background:var(--card);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:300px}
-.day>h3{font-size:18px;padding:3px 4px;display:flex;flex-direction:column;gap:3px}.day>h3 span{font-weight:500;font-size:16px}
-.day.now{outline:3px solid var(--hot)}.day.now>h3{color:var(--hot)}
-.ent{background:var(--bg);border-radius:12px;overflow:hidden}.ent small{display:block;color:var(--soft);font-size:13px;line-height:1.3}
-.ent .go{display:block;width:100%;text-align:left;background:none;border-radius:12px;padding:9px 10px 4px;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}.ent .go:focus-visible{outline-offset:-3px}
-.ent .ft{display:flex;align-items:center;justify-content:space-between;padding-left:10px}.ent .sq{width:44px;height:44px;background:none;color:var(--soft);flex:none}
-.day .addp{margin-top:auto;background:none;border:2px dashed var(--line);display:grid;place-items:center;padding:6px}
+#week{display:grid;gap:10px;margin-top:14px}
+.day{background:var(--card);border-radius:16px;overflow:hidden}.day.now{outline:3px solid var(--hot)}
+.dhd{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 16px;background:none;border-radius:16px;text-align:left}.dhd:focus-visible{outline-offset:-4px}
+.dhd b{font:700 20px/1.1 Gabarito,sans-serif}.dhd span{font-weight:500}.dhd em{margin-left:auto;font-style:normal;font-weight:400;color:var(--soft);font-size:15px;text-align:right}.dhd svg{flex:none;transition:transform .15s}.dhd[aria-expanded=true] svg{transform:rotate(180deg)}.now .dhd b{color:var(--hot)}
+.dbd{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:2px 12px 14px}
+.ml{background:var(--bg);border-radius:12px;padding:4px 4px 6px 12px}.ml h3{font-size:16px;display:flex;align-items:center;justify-content:space-between;min-height:44px}.ml .sq,.orph .sq{width:44px;height:44px;background:none;color:var(--soft);flex:none}
+.pe{display:flex;align-items:center;border-top:1px solid var(--line)}.pe .go{flex:1;text-align:left;background:none;border-radius:8px;padding:8px 4px 8px 0;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}.pe small{display:block;font-weight:400;color:var(--soft);font-size:14px}.ml p{margin:0;padding:2px 0 8px;color:var(--soft);font-size:14px}
+.orph{background:var(--card);border-radius:14px;padding:12px 16px;margin-top:14px}.orph p{margin:0 0 4px;font-weight:600}
+.dsl{display:flex;gap:8px;align-items:flex-end}.dsl>.sq{flex:none;background:var(--card);height:66px;width:44px}
+#dstrip{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;padding:24px 4px 4px;flex:1;scrollbar-width:none;overscroll-behavior-x:contain}
+.dd{position:relative;flex:none;scroll-snap-align:start;scroll-margin-left:4px}.dd[data-k]::before{content:attr(data-k);position:absolute;top:-23px;left:2px;font-size:13px;color:var(--soft);white-space:nowrap}.dd.mo{padding-left:9px;border-left:2px solid var(--line)}.dd.mo[data-k]::before{left:10px}
+.dd button{width:62px;height:66px;padding:0;line-height:1.2;font-size:18px;background:var(--card)}.dd small{display:block;font-weight:400;font-size:14px}.dd button[aria-pressed=true]{background:var(--sel);color:var(--onsel)}.dd button:disabled{background:var(--line);color:var(--soft);opacity:.6;cursor:not-allowed;text-decoration:line-through}
+@media(max-width:620px){.dsl>.sq{display:none}.dd button{width:52px}#dstrip{margin:0 -16px;padding-inline:16px}.dd{scroll-margin-left:16px}}
+.ask button{width:100%;text-align:left;margin-top:8px;min-height:52px}.ask button.main{text-align:center}.ask .in .ck,.ask input.ck{vertical-align:middle;margin:0 10px 0 0}.ask label{display:block;padding:10px 0}
+#d-ent .in h2,#d-pick .in h2,#d-ask .in h2{padding-right:52px}
 .pbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.pbar p{margin:0;color:var(--soft)}
-@media(max-width:1000px){#week{grid-template-columns:minmax(0,1fr)}.day>h3{flex-direction:row;justify-content:space-between}.day{min-height:0}.ent .go{padding-top:11px}.day .addp{margin-top:0}}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:14px}.plist button{display:flex;gap:12px;align-items:center;text-align:left;padding:8px;line-height:1.2}.plist .pic{width:76px;height:52px;aspect-ratio:auto;border-radius:9px;flex:none}.plist small{display:block;font-weight:400;color:var(--soft)}
 </style>
-<div id="v-plan" hidden><div class="pbar"><p id="pinfo"></p><button class="main" data-a="shopweek" id="shopweek"></button></div><div id="week"></div></div>
-<div id="v-einkauf" hidden><form class="add" id="addf"><input id="own" autocomplete="off" placeholder="Eigener Artikel, z. B. 2 l Milch" aria-label="Eigener Artikel"><button class="main">Hinzufügen</button></form><div id="list"></div><p><button data-a="cats" data-v="dep">Abteilungen bearbeiten</button></p></div>
+<div id="v-plan" hidden><div class="pbar"><p id="pinfo"></p><button class="main" data-a="shopweek" id="shopweek"></button></div><div id="orph"></div><div id="week"></div><p><button data-a="askweek" id="askweek">Woche leeren</button></p></div>
+<div id="v-einkauf" hidden><form class="add" id="addf"><input id="own" autocomplete="off" placeholder="Eigener Artikel, z. B. 2 l Milch" aria-label="Eigener Artikel"><button class="main">Hinzufügen</button></form><div id="list"></div><p class="chips"><button data-a="cats" data-v="dep">Abteilungen bearbeiten</button><button data-a="asklist" id="asklist">Alles löschen</button></p></div>
 </main>
 
 <style>
@@ -110,7 +116,7 @@ dialog::backdrop{background:#1c1020b3}.x{position:sticky;top:10px;float:right;ma
 .two ol{margin:0;padding-left:22px}.two li{padding:0 0 12px 5px}
 .foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px clamp(16px,3vw,30px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}.foot .main{flex:1 1 220px;min-height:52px}.foot p{margin:0;flex:1 1 100%;font-weight:600}
 form.in>label:not(.chip),.half>label{display:block;font-weight:600;margin-top:15px}form.in input:not([type=checkbox]),form.in textarea,form.in select{margin-top:5px;font-weight:400}
-fieldset{border:0;padding:0;margin:17px 0 0}legend{font-weight:600;padding:0 0 7px}form .chip:not(.sel),dialog .chip:not([aria-pressed=true]):not(.sel){background:var(--card)}
+fieldset{border:0;padding:0;margin:17px 0 0}legend{font-weight:600;padding:0 0 7px}form .chip:not([aria-pressed=true]):not(.sel),dialog .chip:not([aria-pressed=true]):not(.sel){background:var(--card)}
 .half{display:grid;grid-template-columns:1fr 1fr;gap:12px}.half label{margin-top:15px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--sel);color:var(--onsel);border-radius:16px;padding:8px 10px 8px 18px;display:flex;align-items:center;gap:12px;z-index:5}
 #toast button{background:none;color:inherit;text-decoration:underline}
@@ -119,7 +125,7 @@ fieldset{border:0;padding:0;margin:17px 0 0}legend{font-weight:600;padding:0 0 7
 @media(max-width:640px){.two{grid-template-columns:1fr}#d-rec .pic{aspect-ratio:2/1}}
 </style>
 <dialog id="d-rec" aria-label="Rezept"></dialog><dialog id="d-form" aria-label="Rezept bearbeiten"></dialog><dialog id="d-item" aria-label="Artikel bearbeiten"></dialog>
-<dialog id="d-pick" aria-label="Rezept für den Wochenplan wählen"></dialog><dialog id="d-ent" aria-label="Im Wochenplan"></dialog><dialog id="d-cat" aria-label="Kategorien bearbeiten"></dialog><div id="toast" role="status" hidden></div>
+<dialog id="d-pick" aria-label="Rezept für den Wochenplan wählen"></dialog><dialog id="d-ent" aria-label="Im Wochenplan"></dialog><dialog id="d-ask" aria-label="Löschen"></dialog><dialog id="d-cat" aria-label="Kategorien bearbeiten"></dialog><div id="toast" role="status" hidden></div>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -202,31 +208,59 @@ function rBook(){
 function tile(r){const n=onList(r);return`<article class="tile"><button class="open" data-a="open" data-v="${esc(r.id)}">${art(r)}<span class="cap"><b>${esc(r.name)}</b><span>${r.time} Min., ${r.por} ${r.por>1?'Portionen':'Portion'}${nm('who',r.who).length?'<br>'+esc(nm('who',r.who).join(' & ')):''}</span>${nuts(r).length?`<span class="nu">${nuts(r).map(n=>n[0]==='kcal'?`<i>${dn(r.nutri.kcal)} kcal</i>`:`<i>${dn(r.nutri[n[0]])} g ${n[2]}</i>`).join('')}</span>`:''}</span></button><button class="plus${n?' on':''}" data-a="quick" data-v="${esc(r.id)}" aria-label="${esc(r.name)} ${n?'ist auf der Einkaufsliste':'auf die Einkaufsliste'}">${n?I.ok:I.plus}</button></article>`}
 const txt=i=>[qty(i.q,i.u),i.n].filter(Boolean).join(' ');
 const line=i=>`<div class="row ${i.done?'done':''}"><label><input class="ck" type="checkbox" data-c="${esc(i.id)}" ${i.done?'checked':''}><span><b>${esc(txt(i))}</b>${i.src.length?`<small>für ${esc(i.src.map(s=>s.name).join(', '))}</small>`:''}</span></label><button class="sq" data-a="item" data-v="${esc(i.id)}" aria-label="${esc(i.n)} bearbeiten">${I.dots}</button></div>`;
-function rList(){const by=(a,b)=>a.n.localeCompare(b.n,'de'),o=its().filter(i=>!i.done).sort(by),d=its().filter(i=>i.done).sort(by);$('cnt').textContent=o.length||'';
+function rList(){const by=(a,b)=>a.n.localeCompare(b.n,'de'),o=its().filter(i=>!i.done).sort(by),d=its().filter(i=>i.done).sort(by);$('cnt').textContent=o.length||'';$('asklist').hidden=!o.length&&!d.length;
  set('list',(o.length?`<div class="cols">${S.cats.dep.map(c=>{const l=o.filter(i=>depOf(i)===c.id);return l.length?`<section class="dep"><h2>${esc(c.name)}</h2>${l.map(line).join('')}</section>`:''}).join('')}</div>`:`<div class="empty"><h2>${d.length?'Alles eingekauft':'Die Liste ist leer'}</h2><p>Tippe bei einem Rezept auf das Plus.</p><button class="main" data-a="view" data-v="rezepte">Rezepte ansehen</button></div>`)+(d.length?`<div class="dh"><h2>Abgehakt (${d.length})</h2><button data-a="clear">Abgehakte löschen</button></div>${d.map(line).join('')}`:''))}
 // Wochenplan
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),day=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d)},plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)},today=()=>iso(new Date),mon=s=>plus(s,-((day(s).getDay()+6)%7));
 const DN=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],dl=(s,o)=>day(s).toLocaleDateString('de',o);
 const kw=s=>{const t=day(plus(mon(s),3)),j=day(mon(t.getFullYear()+'-01-04'));return 1+Math.round((day(mon(s))-j)/6048e5)};
-let W=mon(today()),PW='',seen=today(),pk,en;
-const plans=()=>Object.values(S.plan).filter(e=>S.rec[e.rec]),ofWho=e=>!PW||!e.who.some(w=>cat('who',w))||e.who.includes(PW);
+let W=mon(today()),PW='',seen=today(),pk,en,OD=new Set([today()]);
+const wh=e=>S.cats.who.filter(w=>e.who.includes(w.id)).map(w=>w.id),every=e=>S.cats.who.length>0&&wh(e).length===S.cats.who.length;
+// PW: '' = Übersicht, '*' = nur Gerichte für alle, sonst eine Person
+const plans=()=>Object.values(S.plan).filter(e=>S.rec[e.rec]),ofWho=e=>PW==='*'?every(e):!PW||e.who.includes(PW);
 const inWeek=()=>plans().filter(e=>e.day>=W&&e.day<=plus(W,6)&&ofWho(e)),todo=()=>inWeek().filter(e=>!e.put&&e.day>=today());
-const ord=e=>{const i=S.cats.meals.findIndex(m=>m.id===e.meal);return i<0?99:i};
+const lost=()=>S.cats.who.length?plans().filter(e=>e.day>=mon(today())&&!wh(e).length).sort((a,b)=>a.day<b.day?-1:1):[];
+const whoTxt=e=>every(e)?(S.cats.who.length>1?'Alle':nm('who',e.who)[0]):nm('who',e.who).join(' & ')||(S.cats.who.length?'ohne Person':'');
 const defPor=w=>w.length||S.cats.who.length||2;
-function rPlan(){if(PW&&!cat('who',PW))PW='';const end=plus(W,6),l=inWeek(),n=todo().length,t=today();
- set('ptabs',chip('pwho','','Alle',PW==='')+S.cats.who.map(w=>chip('pwho',w.id,w.name,PW===w.id)).join(''));
- $('wname').textContent=`KW ${kw(W)}, ${dl(W,{day:'numeric',month:W.slice(0,7)===end.slice(0,7)?undefined:'short'}).replace(/\.?$/,'.')} – ${dl(end,{day:'numeric',month:'short'})}`;$('wnow').hidden=W===mon(t);
+// Belegt ist eine Mahlzeit, wenn eine der gewählten Personen dort schon etwas hat
+const busyDay=(d,meal,who,skip)=>plans().some(e=>e.id!==skip&&e.day===d&&e.meal===meal&&(!wh(e).length||!who.length||who.some(w=>e.who.includes(w))));
+const tabWho=()=>PW==='*'||!PW?S.cats.who.map(w=>w.id):[PW];
+const canAdd=(d,m)=>!S.cats.who.length?!busyDay(d,m,[]):PW?!busyDay(d,m,tabWho()):S.cats.who.some(w=>!busyDay(d,m,[w.id]));
+const pent=(e,extra)=>`<div class="pe"><button class="go" data-a="pgo" data-v="${esc(e.id)}">${esc(S.rec[e.rec].name)}${whoTxt(e)?` (${esc(whoTxt(e))})`:''}<small>${extra||''}${e.por} ${e.por>1?'Portionen':'Portion'}${e.put?', auf der Liste':''}</small></button><button class="sq" data-a="pedit" data-v="${esc(e.id)}" aria-label="${esc(S.rec[e.rec].name)} im Plan bearbeiten">${I.dots}</button></div>`;
+const kwTxt=()=>{const end=plus(W,6);return`KW ${kw(W)}, ${dl(W,{day:'numeric',month:W.slice(0,7)===end.slice(0,7)?undefined:'short'}).replace(/\.?$/,'.')} – ${dl(end,{day:'numeric',month:'short'})}`};
+function rPlan(){if(PW&&PW!=='*'&&!cat('who',PW)||PW==='*'&&S.cats.who.length<2)PW='';const l=inWeek(),n=todo().length,t=today(),o=lost(),ms=S.cats.meals;
+ set('ptabs',S.cats.who.length?chip('pwho','','Übersicht',PW==='')+(S.cats.who.length>1?chip('pwho','*','Alle',PW==='*'):'')+S.cats.who.map(w=>chip('pwho',w.id,w.name,PW===w.id)).join(''):'');
+ $('wname').textContent=kwTxt();$('wnow').hidden=W===mon(t);
  $('shopweek').hidden=!n;$('shopweek').textContent=`${n} ${n>1?'Gerichte':'Gericht'} auf die Einkaufsliste`;
- $('pinfo').textContent=!l.length?'Noch nichts geplant. Tippe an einem Tag auf das Plus.':n?'Heute und kommende Tage, die noch nicht auf der Liste stehen:':'Alles Geplante steht auf der Einkaufsliste oder liegt schon zurück.';
- set('week',DN.map((name,i)=>{const d=plus(W,i);return`<section class="day${d===t?' now':''}"><h3>${name}<span>${dl(d,{day:'numeric',month:'numeric'})}</span></h3>${l.filter(e=>e.day===d).sort((a,b)=>ord(a)-ord(b)||S.rec[a.rec].name.localeCompare(S.rec[b.rec].name,'de')).map(e=>`<article class="ent"><button class="go" data-a="pgo" data-v="${esc(e.id)}"><small>${esc(cat('meals',e.meal)?.name||'')}</small>${esc(S.rec[e.rec].name)}</button><div class="ft"><small>${esc([nm('who',e.who).join(' & '),e.por+(e.por>1?' Portionen':' Portion')].filter(Boolean).join(', '))}${e.put?'<br>auf der Liste':''}</small><button class="sq" data-a="pedit" data-v="${esc(e.id)}" aria-label="${esc(S.rec[e.rec].name)} im Plan bearbeiten">${I.dots}</button></div></article>`).join('')}<button class="addp" data-a="padd" data-v="${d}" aria-label="Rezept für ${name} hinzufügen">${I.plus}</button></section>`}).join(''))}
+ $('pinfo').textContent=!l.length?(PW==='*'?'Noch nichts für alle gemeinsam geplant.':'Noch nichts geplant. Tippe einen Tag an.'):n?'Ab heute geplant und noch nicht auf der Liste:':'Alles Geplante steht auf der Einkaufsliste oder liegt schon zurück.';
+ $('askweek').hidden=!plans().some(e=>e.day>=W&&e.day<=plus(W,6));
+ set('orph',o.length?`<div class="orph"><p>${o.length>1?o.length+' geplante Gerichte haben':'Ein geplantes Gericht hat'} noch keine Person. Tippe auf den Stift und ordne sie zu.</p>${o.map(e=>pent(e,dl(e.day,{weekday:'short',day:'numeric',month:'short'})+', '+esc(cat('meals',e.meal)?.name||'')+', ')).join('')}</div>`:'');
+ set('week',DN.map((name,i)=>{const d=plus(W,i),x=l.filter(e=>e.day===d),op=OD.has(d),rest=x.filter(e=>!cat('meals',e.meal));
+  const block=(title,li,add)=>`<div class="ml"><h3>${esc(title)}${add?`<button class="sq" data-a="padd" data-v="${d}" data-m="${esc(add)}" aria-label="${esc(title)} für ${name} planen">${I.plus}</button>`:''}</h3>${li.sort((a,b)=>whoTxt(a).localeCompare(whoTxt(b),'de')).map(e=>pent(e)).join('')||'<p>Noch frei</p>'}</div>`;
+  return`<section class="day${d===t?' now':''}"><button class="dhd" data-a="pday" data-v="${d}" aria-expanded="${op}"><b>${name}</b><span>${dl(d,{day:'numeric',month:'numeric'})}</span><em>${x.length?x.length+(x.length>1?' Gerichte':' Gericht'):'frei'}</em>${I.down}</button>${op?`<div class="dbd">${ms.map(m=>block(m.name,x.filter(e=>e.meal===m.id),canAdd(d,m.id)?m.id:'')).join('')}${rest.length?block('Ohne Mahlzeit',rest,''):''}</div>`:''}</section>`}).join(''))}
 const mealList=r=>S.cats.meals.map(m=>r&&!r.meals.includes(m.id)?'':m.id).filter(Boolean);
-function rPick(){$('d-pick').innerHTML=X+`<div class="in"><h2>${dl(pk.day,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="chips" style="margin-top:14px">${S.cats.meals.map(m=>chip('pkmeal',m.id,m.name,pk.meal===m.id)).join('')}</div>${S.cats.who.length?`<div class="chips" style="margin:12px 0">${S.cats.who.map(w=>chip('pkwho',w.id,w.name,pk.who.includes(w.id))).join('')}</div>`:''}<div class="sub" style="margin-bottom:10px">${sub('pksrc',pk.src,'Passend zur Mahlzeit')}</div><input id="pq" type="search" placeholder="Alle Rezepte durchsuchen" aria-label="Alle Rezepte durchsuchen" value="${esc(pk.q)}"><div class="plist" id="plist"></div></div>`;rPL()}
+function rPick(){$('d-pick').innerHTML=X+`<div class="in"><h2>${dl(pk.day,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="chips" style="margin:14px 0">${S.cats.meals.map(m=>chip('pkmeal',m.id,m.name,pk.meal===m.id)).join('')}</div><div class="sub" style="margin-bottom:10px">${sub('pksrc',pk.src,'Passend zur Mahlzeit')}</div><input id="pq" type="search" placeholder="Alle Rezepte durchsuchen" aria-label="Alle Rezepte durchsuchen" value="${esc(pk.q)}"><div class="plist" id="plist"></div></div>`;rPL()}
 function rPL(){const w=pk.q.toLowerCase().split(/\s+/).filter(Boolean),l=(w.length?recs():source(pk.src)).filter(r=>w.length?w.every(x=>[r.name,...r.ing,...allTags(r),...nm('who',r.who)].join(' ').toLowerCase().includes(x)):pk.src||r.meals.includes(pk.meal)).sort(pk.src==='neu'&&!w.length?newest:(a,b)=>a.name.localeCompare(b.name,'de'));
  $('plist').innerHTML=l.map(r=>`<button data-a="pkrec" data-v="${esc(r.id)}">${art(r)}<span>${esc(r.name)}<small>${esc([r.time+' Min.',nm('who',r.who).join(' & ')].filter(Boolean).join(', '))}</small></span></button>`).join('')||(pk.src==='fav'&&!w.length?'<p>Noch keine Favoriten. Öffne ein Rezept und tippe auf „Als Favorit merken“.</p>':'<p>Kein Rezept gefunden. Oben kannst du alle Rezepte durchsuchen.</p>')}
-function rEnt(){const r=S.rec[en.rec],a=en.id?mon(en.day):mon(today()),days=[...Array(en.id?21:14).keys()].map(i=>plus(a,i-(en.id?7:0))).filter(d=>en.id||d>=today()),ms=S.cats.meals;
- $('d-ent').innerHTML=X+`<form class="in" id="entf"><h2>${esc(r.name)}</h2><div class="half"><label>Tag<select id="e-day">${days.map(d=>`<option value="${d}" ${d===en.day?'selected':''}>${dl(d,{weekday:'short',day:'numeric',month:'short'})}</option>`).join('')}</select></label><label>Mahlzeit<select id="e-meal">${ms.map(m=>`<option value="${esc(m.id)}" ${m.id===en.meal?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label></div>
-${S.cats.who.length?`<fieldset><legend>Für wen</legend>${cb('ewho',S.cats.who,en.who)}</fieldset><p style="margin:8px 0 0">Ohne Auswahl gilt es für alle.</p>`:''}<label>Portionen<input id="e-por" type="number" inputmode="numeric" min="1" max="50" value="${en.por}"></label><p></p><div class="chips"><button class="main">${en.id?'Speichern':'In den Wochenplan'}</button>${en.id?'<button type="button" data-a="prm">Aus dem Plan entfernen</button>':''}</div></form>`;if(!$('d-ent').open)$('d-ent').showModal()}
-const when=e=>dl(e.day,{weekday:'long'});
+// Rezept einplanen: Mahlzeit, Personen, beliebig viele Tage
+const o0=()=>en.id&&S.plan[en.id];
+const taken2=d=>{const o=o0();if(o&&d===o.day&&en.meal===o.meal&&(!wh(o).length||en.who.every(w=>o.who.includes(w))))return false;return busyDay(d,en.meal,en.who,en.id)};
+function openPlan(e){en=e;const o=o0();en.days=(en.days||[]).filter(d=>!taken2(d));en.from=[today(),...(o?[o.day]:en.days)].sort()[0];en.to=[plus(mon(today()),41),...(o?[plus(o.day,14)]:[])].sort().at(-1);en.first=true;rEnt();$('d-ent').showModal();$('d-ent').scrollTop=0;slide(en.days[0]||o?.day||en.from)}
+function slide(d){const b=$('dstrip').querySelector(`[data-v="${d}"]`)?.parentNode;if(b)$('dstrip').scrollLeft=b.offsetLeft-$('dstrip').offsetLeft-4}
+function rEnt(){const r0=S.rec[en.rec],x=$('dstrip')?.scrollLeft||0,y=$('d-ent').scrollTop;en.days=en.days.filter(d=>!taken2(d));const days=[];for(let d=en.from;d<=en.to;d=plus(d,1))days.push(d);const m=cat('meals',en.meal)?.name||'',n=en.days.length,anyTaken=days.some(taken2);
+ $('d-ent').innerHTML=X+`<form class="in" id="entf"><h2>${esc(r0.name)}</h2><fieldset><legend>Mahlzeit</legend><div class="chips">${S.cats.meals.map(c=>chip('emeal',c.id,c.name,c.id===en.meal)).join('')}</div></fieldset>
+${S.cats.who.length?`<fieldset><legend>Für wen</legend><div class="chips">${S.cats.who.map(w=>chip('ewho',w.id,w.name,en.who.includes(w.id))).join('')}</div></fieldset>`:''}
+<fieldset><legend>Tage</legend><div class="dsl"><button type="button" class="sq" data-a="eslide" data-v="-1" aria-label="Frühere Tage">${I.left}</button><div id="dstrip">${days.map((d,i)=>{const mo=day(d).getDay()===1,b=taken2(d);return`<div class="dd${mo&&i?' mo':''}"${mo||!i?` data-k="KW ${kw(d)}"`:''}><button type="button" data-a="eday" data-v="${d}" aria-pressed="${en.days.includes(d)}" ${b?'disabled':''} aria-label="${dl(d,{weekday:'long',day:'numeric',month:'long'})}${b?', schon verplant':''}">${dl(d,{weekday:'short'}).replace('.','')}<small>${dl(d,{day:'numeric',month:'numeric'})}</small></button></div>`}).join('')}</div><button type="button" class="sq" data-a="eslide" data-v="1" aria-label="Spätere Tage">${I.right}</button></div></fieldset>
+<p style="margin:8px 0 0;color:var(--soft)">${anyTaken?`Graue Tage: ${esc(m)} ist dort schon verplant.`:'Tippe alle Tage an, an denen es das geben soll.'}</p>
+<fieldset><legend>Portionen pro Tag</legend><div class="step"><button type="button" data-a="epor" data-v="-1" aria-label="Weniger Portionen">–</button><b>${en.por}</b><button type="button" data-a="epor" data-v="1" aria-label="Mehr Portionen">+</button></div></fieldset>
+<p id="e-err" role="alert" style="color:var(--hot);font-weight:600"></p><div class="chips"><button class="main">${en.id?'Speichern':n>1?`Für ${n} Tage einplanen`:'Einplanen'}</button>${en.id?'<button type="button" data-a="prm">Aus dem Plan entfernen</button>':''}</div></form>`;$('dstrip').scrollLeft=x;$('d-ent').scrollTop=y}
+function savePlan(){const err=S.cats.who.length&&!en.who.length?'Wähle mindestens eine Person. Für alle markierst du alle.':!en.days.length?'Wähle mindestens einen Tag.':'';if(err){$('e-err').textContent=err;return}
+ const o=o0(),days=[...en.days].sort(),keep=o&&(days.includes(o.day)?o.day:days[0]),n=S.rec[en.rec]?.name;$('d-ent').close();
+ undo(days.length>1?`„${n}“ ist für ${days.length} Tage geplant.`:`„${n}“ ist für ${dl(days[0],{weekday:'long',day:'numeric',month:'numeric'})} geplant.`,()=>days.forEach(d=>{const id=d===keep?en.id:uid();S.plan[id]={id,rec:en.rec,day:d,meal:en.meal,who:[...en.who],por:en.por,put:d===keep&&!!o.put};if(days.length===1)OD.add(d)}))}
+// Woche leeren
+const wk=()=>plans().filter(e=>e.day>=W&&e.day<=plus(W,6));
+function clearWeek(v){const l=v==='*'?wk():wk().filter(e=>e.who.includes(v)),name=v==='*'?'':cat('who',v).name;$('d-ask').close();
+ undo(v==='*'?'Der ganze Wochenplan ist geleert.':`Der Wochenplan von ${name} ist geleert.`,()=>l.forEach(e=>{const rest=v==='*'?[]:wh(e).filter(w=>w!==v);if(!rest.length)delete S.plan[e.id];else S.plan[e.id]={...e,who:rest,por:e.por===wh(e).length?rest.length:e.por}}))}
 const dark=()=>document.documentElement.dataset.mode==='dark';
 function render(){for(const v of['rezepte','plan','einkauf']){$('v-'+v).hidden=V!==v;V===v?$('nav-'+v).setAttribute('aria-current','page'):$('nav-'+v).removeAttribute('aria-current')}$('search').hidden=V!=='rezepte';$('phead').hidden=V!=='plan';$('mode').innerHTML=dark()?I.sun:I.moon;if(ready){rBook();rList();rPlan()}else set('out','<div class="empty"><h2>Rezepte werden geladen</h2></div>')}
 const T=$('toast');
@@ -274,10 +308,16 @@ const taken=(n,id)=>S.cats[cg].some(c=>c.id!==id&&c.name.toLowerCase()===n.toLow
 function move(id,d){const l=S.cats[cg],i=l.findIndex(c=>c.id===id),j=i+d;if(i<0||j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];commit();const y=$('d-cat').scrollTop;rCats();$('d-cat').scrollTop=y;$('d-cat').querySelector(`[data-a=${d<0?'cup':'cdown'}][data-v="${CSS.escape(id)}"]`)?.focus()}
 const tog=(l,v)=>l.includes(v)?l.filter(x=>x!==v):[...l,v];
 const A={view(v){V=v;render();scrollTo(0,0)},mode(){const m=dark()?'light':'dark';document.documentElement.dataset.mode=m;try{localStorage.setItem('rezepte-mode',m)}catch{}render()},new(){if(ready)openForm()},who(v){F.who=tog(F.who,v);rBook()},meal(v){F.meal=v;rBook()},tag(v){F.tags=tog(F.tags,v);rBook()},reset(){F={q:'',who:[],meal:'',tags:[],src:''};$('q').value='';rBook()},
-week(v){W=+v?plus(W,7*v):mon(today());rPlan()},pwho(v){PW=v;rPlan()},padd(v){pk={day:v,meal:(S.cats.meals.find(m=>!plans().some(e=>e.day===v&&e.meal===m.id&&ofWho(e)))||S.cats.meals[0]).id,who:PW?[PW]:[],q:'',src:''};rPick();$('d-pick').showModal();$('d-pick').scrollTop=0},
-pkmeal(v){pk.meal=v;pk.q='';rPick()},pksrc(v){pk.src=v;pk.q='';rPick()},src(v){F.src=v;rBook()},pkwho(v){pk.who=tog(pk.who,v);rPick()},pkrec(v){const r=S.rec[v],e={id:uid(),day:pk.day,rec:v,meal:r&&!r.meals.includes(pk.meal)&&mealList(r)[0]||pk.meal,who:pk.who,por:defPor(pk.who),put:false};if(!r)return;$('d-pick').close();undo(`„${r.name}“ ist für ${when(e)} geplant.`,()=>S.plan[e.id]=e)},
-pgo(v){const e=S.plan[v];if(e){openRec(e.rec);por=e.por;rRec()}},pedit(v){en=S.plan[v]&&copy(S.plan[v]);if(en)rEnt()},prm(){$('d-ent').close();undo('Aus dem Plan entfernt.',()=>delete S.plan[en.id])},
-toplan(){const r=cur;$('d-rec').close();const who=r.who.filter(w=>cat('who',w));en={rec:r.id,day:today(),meal:mealList(r)[0]||S.cats.meals[0].id,who,por:defPor(who)};rEnt()},
+week(v){W=+v?plus(W,7*v):mon(today());rPlan()},pwho(v){PW=v;rPlan()},pday(v){OD.has(v)?OD.delete(v):OD.add(v);rPlan();$('week').querySelector(`[data-a=pday][data-v="${v}"]`)?.focus()},
+padd(v,b){pk={day:v,meal:b.dataset.m,q:'',src:''};rPick();$('d-pick').showModal();$('d-pick').scrollTop=0},
+pkmeal(v){pk.meal=v;pk.q='';rPick()},pksrc(v){pk.src=v;pk.q='';rPick()},src(v){F.src=v;rBook()},
+pkrec(v){const r=S.rec[v];if(!r)return;$('d-pick').close();const meal=!r.meals.includes(pk.meal)&&mealList(r)[0]||pk.meal;let who=PW?tabWho():r.who.filter(w=>cat('who',w));if(!who.length)who=tabWho();const free=who.filter(w=>!busyDay(pk.day,meal,[w]));if(free.length)who=free;openPlan({rec:v,meal,who,por:defPor(who),days:[pk.day]})},
+pgo(v){const e=S.plan[v];if(e){openRec(e.rec);por=e.por;rRec()}},pedit(v){const e=S.plan[v];if(e)openPlan({id:e.id,rec:e.rec,meal:e.meal,who:wh(e),por:e.por,days:[e.day]})},prm(){$('d-ent').close();undo('Aus dem Plan entfernt.',()=>delete S.plan[en.id])},
+toplan(){const r=cur;$('d-rec').close();const who=r.who.filter(w=>cat('who',w));openPlan({rec:r.id,meal:mealList(r)[0]||S.cats.meals[0].id,who,por:defPor(who),days:[]})},
+emeal(v){en.meal=v;rEnt()},ewho(v){const std=en.por===defPor(en.who);en.who=tog(en.who,v);if(std)en.por=defPor(en.who);rEnt()},eday(v){en.days=tog(en.days,v);rEnt();$('dstrip').querySelector(`[data-v="${v}"]`)?.focus({preventScroll:true})},epor(v){en.por=Math.min(50,Math.max(1,en.por+ +v));rEnt()},eslide(v){const d=$('dstrip');d.scrollBy({left:v*Math.max(140,d.clientWidth-70),behavior:'smooth'})},
+askweek(){const l=wk();$('d-ask').innerHTML=X+`<div class="in ask"><h2>Woche leeren</h2><p>${kwTxt()}<br>Wessen Plan soll gelöscht werden?</p>${S.cats.who.map(w=>{const n=l.filter(e=>e.who.includes(w.id)).length;return`<button data-a="clearweek" data-v="${esc(w.id)}" ${n?'':'disabled'}>Nur ${esc(w.name)} (${n})</button>`}).join('')}<button data-a="clearweek" data-v="*" style="color:var(--hot)">Kompletter Plan für alle (${l.length})</button><p>Bei gemeinsamen Gerichten bleibt die andere Person eingeplant. Zutaten, die schon auf der Einkaufsliste stehen, bleiben dort.</p></div>`;$('d-ask').showModal()},clearweek(v){clearWeek(v)},
+asklist(){const n=its().length,p=plans().filter(e=>e.put&&e.day>=today()).length;$('d-ask').innerHTML=X+`<div class="in ask"><h2>Einkaufsliste löschen</h2><p>${n>1?`Alle ${n} Artikel werden`:'Der Artikel wird'} gelöscht, auch die abgehakten und auch in der Home-Assistant-Liste.</p>${p?`<label><input type="checkbox" class="ck" id="a-free">${p>1?p+' geplante Gerichte':'Ein geplantes Gericht'} wieder zum Einkaufen freigeben</label>`:''}<button class="main" data-a="clearlist">Alles löschen</button></div>`;$('d-ask').showModal()},
+clearlist(){const free=$('a-free')?.checked;$('d-ask').close();undo('Die Einkaufsliste ist leer.',()=>{S.items={};if(free)plans().forEach(e=>{if(e.put&&e.day>=today())e.put=false})})},
 shopweek(){const l=todo();undo(`${l.length} ${l.length>1?'Gerichte sind':'Gericht ist'} auf der Einkaufsliste.`,()=>l.forEach(e=>{put(S.rec[e.rec],e.por,new Set());e.put=true}))},
 open(v){openRec(v)},quick(v){const r=S.rec[v];if(onList(r))return openRec(v,true);undo('„'+r.name+'“ ist auf der Liste.',()=>put(r,r.por,new Set()))},
 por(v){por=Math.min(50,Math.max(1,por+ +v));const s=$('d-rec').scrollTop;rRec();$('d-rec').scrollTop=s;$('d-rec').querySelector(`[data-a=por][data-v="${v}"]`).focus()},put(){if(onList(cur)){ask=true;rRec()}else doPut()},yes(){doPut()},no(){ask=false;rRec()},
@@ -288,18 +328,18 @@ cdel(v){const c=cat(cg,v),n=cg==='dep'?0:recs().filter(r=>[...r.meals,...r.who,.
 nosample(){undo('Beispielrezepte gelöscht.',()=>recs().filter(r=>r.sample).forEach(r=>delete S.rec[r.id]),rCats)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v,b);else if(e.target.tagName==='DIALOG'&&e.target.id!=='d-form')e.target.close()});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c){const i=S.items[t.dataset.c];if(i){i.done=t.checked;commit()}}else if(t.dataset.s){t.checked?off.delete(+t.dataset.s):off.add(+t.dataset.s)}
- else if(t.dataset.g){t.parentNode.classList.toggle('sel',t.checked);if(t.dataset.g==='ewho'){const n=$('entf').querySelectorAll('[data-g=ewho]:checked').length;$('e-por').value=n||defPor([])}}
+ else if(t.dataset.g){t.parentNode.classList.toggle('sel',t.checked);}
  else if(t.dataset.k){const c=cat(cg,t.dataset.k),n=t.value.trim();if(!c)return;if(!n||taken(n,c.id)){t.value=c.name;toast(n?'„'+n+'“ gibt es schon.':'Der Name darf nicht leer sein.')}else{c.name=n;commit();toast('Umbenannt in „'+n+'“.')}}
  else if(t.id==='f-photo'&&t.files[0])addPhoto(t.files[0])});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
  if(f==='addf'&&ready){const v=$('own').value.trim();if(v){const p=parse(v);if(p.n){merge(p);commit()}$('own').value=''}$('own').focus()}
  if(f==='recf')saveForm();
- if(f==='entf'){const p=Math.round(+$('e-por').value);if(!(p>0&&p<=50))return toast('Portionen: 1 bis 50.');const e={id:en.id||uid(),rec:en.rec,day:$('e-day').value,meal:$('e-meal').value,who:[...$('entf').querySelectorAll('[data-g=ewho]:checked')].map(x=>x.value),por:p,put:!!en.put},n=S.rec[e.rec]?.name;$('d-ent').close();undo(`„${n}“ ist für ${when(e)} geplant.`,()=>S.plan[e.id]=e)}
+ if(f==='entf')savePlan();
  if(f==='itemf'){const p=parse($('i-n').value),i=S.items[itm];if(!p.n)return;if(i){i.d=$('i-d').value;S.learn[key(p.n)]=i.d;Object.assign(i,p)}$('d-item').close();commit()}
  if(f==='catf'){const n=$('c-new').value.trim();if(!n)return;if(taken(n))return toast('„'+n+'“ gibt es schon.');const c={id:'c'+uid(),name:n},l=S.cats[cg],k=cg==='dep'?l.findIndex(c=>c.id==='d12'):-1;k<0?l.push(c):l.splice(k,0,c);commit();rCats();$('c-new').focus()}});
 document.addEventListener('input',e=>{if(e.target.id==='pq'){pk.q=e.target.value;rPL()}});
 $('q').addEventListener('input',e=>{F.q=e.target.value;rBook()});
 async function boot(){try{const r=await api('state');B=pickS(r);S=pickS(r);rev=r.rev;sync=r.sync;ready=online=true;newer(r.v);render();warn()}catch{online=false;warn();setTimeout(boot,3000)}}
-render();boot();setInterval(()=>{if(document.hidden)return;if(ready&&seen!==today()){if(W===mon(seen))W=mon(today());seen=today();rPlan()}push2()},3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)push2()});
+render();boot();setInterval(()=>{if(document.hidden)return;if(ready&&seen!==today()){if(W===mon(seen))W=mon(today());OD.add(today());seen=today();rPlan()}push2()},3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)push2()});
 }
 </script></body></html>

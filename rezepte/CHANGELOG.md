@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.5.0
+
+- Rezept für mehrere Tage auf einmal einplanen, mit wischbarer Tagesleiste über mehrere Wochen
+- Schon verplante Mahlzeiten sind pro Person gesperrt
+- Wochenplan: Tage zum Aufklappen, nach Mahlzeiten unterteilt; Übersicht über alles, „Alle“ nur für gemeinsame Gerichte
+- Woche leeren für einzelne Personen oder komplett, Einkaufsliste komplett löschen
+
 ## 1.4.0
 
 - Vorhandene Rezepte lassen sich von außen umbenennen und bearbeiten, ohne das ganze Rezept neu zu senden
